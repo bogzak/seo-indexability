@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.8
+
+- Check the size of robots.txt and the Yandex rule count separately. Test public paths before combining rules.
+- Distinguish an unavailable robots file from a page response. Check the received file when a parser could have omitted a rule.
+
 ## 1.0.0-rc.7
 
 - Separate response headers from Page flags and distinguish 204 and 205 from a sparse 200 or an incomplete 206.

@@ -17,6 +17,8 @@ For organic page access, check the rules for `Googlebot` separately. [Verify the
 
 For standard Googlebot behavior check the [current Google specification](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) before applying time windows. Use the most specific matching agent and combine groups for that agent. Do not mix in the wildcard group. When creating a named group, preserve every restriction still needed for that crawler, including those it previously received from `*`. Check a path that must remain blocked. More specific matching paths win and ties favor access. Rules apply independently on a different protocol, port or host.
 
+[Google's robots.txt specification](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) limits processing to 500 KiB (512,000 bytes). Check the delivered file after decompression, including comments and encoding. Locate the last complete rule before the limit. Test the affected paths when a line crosses it. A saved parser excerpt or the compressed transfer size alone cannot establish what Google read.
+
 | Response for the robots file | Interpretation for Google |
 |---|---|
 | 2xx | Check the actual rules and parsing limits. A successful response may contain the wrong content. |
@@ -35,9 +37,15 @@ Check [file requirements](https://yandex.ru/support/webmaster/ru/controlling-rob
 
 Choose the [specific robot group](https://yandex.ru/support/webmaster/ru/robot-workings/user-agent) before `Yandex`, then `*` when no more specific group applies. For [Allow and Disallow](https://yandex.ru/support/webmaster/ru/robot-workings/allow-disallow), compare matching prefix lengths. A tie favors Allow. Check the [homepage exception](https://yandex.ru/support/webmaster/ru/adding-site/indexing-prohibition) when the main URL has external links.
 
+Check two limits separately. The [file requirements](https://yandex.ru/support/webmaster/ru/controlling-robot/robots-txt) give a size of at most 500 KB. The [Yandex parsing error reference](https://yandex.ru/support/webmaster/ru/error-dictionary/robots-txt) also flags more than 2,048 rules. A small file can trigger this diagnostic. Use the analyzer on the exact file. Record which URLs it tested. The message alone cannot establish whether a particular rule was applied or a page was indexed.
+
+Before shortening a long list, compare the proposed policy with the intended permissions for each affected group. Check protected paths, public siblings, the section root and a future URL. A broad prefix can block public pages. Keep an exception only if it represents the intended policy. Confirm the new file and boundary URLs in the analyzer and after a fresh retrieval.
+
 ## An existing OpenLinx crawl
 
 For schema 1, use one saved crawl and confirm row coverage. This reads selected settings only. Under an override a blocked URL can have a recorded response. NULL policy values can mean no evaluation or unavailable rules. `robots_unreachable` differs from an explicit block. Check an origin's stored rules privately when needed. A rule count never establishes an engine's decision.
+
+Compare origins before concluding that there were no 429 or 503 responses. A failure on the robots request can leave two known URLs skipped with zero attempts and another URL undiscovered because its only source was skipped. In that case the target status column is empty. Reconcile against a separate inventory. A short stored robots text with HTTP 200 can omit a line cut by the parser, including a line cut inside a comment. Check the original response before changing a rule.
 
 ```sql
 SELECT o.origin, o.robots_state, o.robots_status_code, o.robots_fetch_error, o.robots_fetched_at,

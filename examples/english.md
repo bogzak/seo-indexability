@@ -93,6 +93,23 @@ On 27 December a crawler checked `https://manuals.example`. The inventory contai
 
 **Open issue.** The first snapshot records a policy block for the selected token and a successful override. The second records a file failure. Neither gives the rules used by Googlebot at the next request. Check the target origin, token, last good copy, failure interval and verified bot requests. Recheck a permitted exception on the same origin. Keep the actual index status separate.
 
+## Why does Yandex flag a small robots file?
+
+> Our file is only 50,132 bytes. We block issues 1 through 2,049. New issues, news and the archive index must stay public. Can we replace 2,049 Disallow rules with `Disallow: /archive/`?
+
+**Keep the public archive accessible.** The Yandex analyzer flags more than 2,048 rules independently of file size. The proposed prefix also blocks the archive landing page, news and new issues.
+
+| Test path | Intended access | Broad prefix |
+|---|---|---|
+| `/archive/2049/detail/` | Block | Block |
+| `/archive/` and `/archive/?sort=recent` | Allow | Block |
+| `/archive/news/` | Allow | Block |
+| `/archive/2050/` and the next issue | Allow | Block |
+
+First remove redundant rules. Combine a subtree only when the entire subtree has the same policy. If every numbered rule is needed, keep the proposed change on hold. For a new archive, reserve a separate prefix such as `/archive/history/` for restricted crawling. Moving existing URLs needs its own migration review.
+
+Run the analyzer on the proposed file and test every row, including a future issue. Confirm the file served and the next verified requests. A warning alone does not tell us whether Yandex applied rule 2,049.
+
 ## Did the search crawler see the offer?
 
 > The only group in the current robots.txt is `User-agent: *` with `Disallow: /offers/`. Logs confirm a Storebot-Google request for `/offers/blue` with HTTP 200. We want this public offer in ordinary search. Can we close the access ticket?
