@@ -17,7 +17,9 @@ When a request is disallowed, mark response directives unread by that crawler un
 
 | Evidence | Decision and next check |
 |---|---|
-| 200 | Inspect the expected main content. Detect login walls, error messages, empty shells and differences by device, location or session. A possible soft 404 needs corroboration. A 204 has no response content. |
+| 200 | Inspect the expected main content. Detect login walls, error messages, empty shells and differences by device, location or session. A possible soft 404 needs corroboration. |
+| [204](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5) or [205](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.6) | Neither supplies a document for a content audit. Preserve response directives and verify whether the endpoint was meant to serve a page. An empty 200 on an intended landing page warrants a separate check. |
+| [206](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.7) | Check the requested and returned ranges. Preserve observed fields. Get the complete representation before reporting a missing element. |
 | 301, 302, 303, 307 or 308 | Record every hop, status, destination, loop and failure. Test the final page independently. Distinguish temporary routing from intended replacement before suggesting changes. |
 | [304](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.5) | Check the conditional request, validators and matching stored representation. Retest a normal GET before assessing the current page. |
 | 401 or 403 | Confirm the intended audience and whether this client is representative. Check access configuration and verified request logs. |

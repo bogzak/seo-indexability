@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.7
+
+- Separate response headers from Page flags and distinguish 204 and 205 from a sparse 200 or an incomplete 206.
+- Show the number of parameter filters, Page availability and response completeness in the shared OpenLinx queries.
+- Check named robots tags in the body for Google and distinguish missing headers from a recorded empty array.
+- Explain how to replace a manual installation without retaining files from older versions.
+
 ## 1.0.0-rc.6
 
 - Preserve escaped URL paths when reading sitemaps. Separate exact matches from crawler normalization and parameter removal.
