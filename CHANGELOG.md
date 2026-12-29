@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.9
+
+- Check which robots.txt retrieval could explain a saved response or skip after resuming an OpenLinx crawl.
+- Include the URL request time and attempt count in the origin report. Compare expected child pages even when every Rule total agrees.
+
 ## 1.0.0-rc.8
 
 - Check the size of robots.txt and the Yandex rule count separately. Test public paths before combining rules.

@@ -51,10 +51,13 @@ Compare origins before concluding that there were no 429 or 503 responses. A fai
 SELECT o.origin, o.robots_state, o.robots_status_code, o.robots_fetch_error, o.robots_fetched_at,
        json_extract(c.config, '$.crawl.robots_user_agent') AS token,
        json_extract(c.config, '$.crawl.ignore_robots') AS ignore_robots,
-       u.url, u.blocked_by_robots_txt, u.fetch_state, u.skip_reason, u.fetch_error, u.status_code
+       u.url, u.blocked_by_robots_txt, u.fetch_state, u.skip_reason, u.fetch_error, u.status_code,
+       u.attempt_count, u.fetched_at
 FROM urls u JOIN origins o ON o.id=u.origin_id CROSS JOIN crawl c
 WHERE u.is_internal=1
 ORDER BY o.origin, u.url
 ```
+
+**After a resume.** OpenLinx 0.1.0rc1 can fetch a new robots file while retaining earlier responses and skips. The origin row describes the latest retrieval. A stored 200 can hide earlier redirects or failed attempts. Use logs to reconstruct intermediate hops and retries. Compare each recorded request time with `robots_fetched_at` and the run history, if available. A request that started earlier cannot establish access under the later file. A skip with zero attempts and no request time cannot be dated from that row. Look for an earlier snapshot or request log. With permission, run a fresh control under the intended policy. Include pages discoverable only through a skipped URL.
 
 **Control case.** A wildcard group blocks `/closed` but allows `/closed/open`. A separate group for the selected token blocks only `/other`. Test all three paths before and after the change. Under the specific group, neither closed path is blocked by these rules. With the wildcard, only the longer exception passes under `/closed`. A different origin, an unknown file version or a missing log requires a separate row.

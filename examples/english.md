@@ -117,3 +117,11 @@ Run the analyzer on the proposed file and test every row, including a future iss
 Keep it open. The wildcard blocks Googlebot under the supplied file. Storebot-Google may operate under a Merchant Center agreement. A permitted response to that robot does not prove which rule was in force at the time or what Googlebot saw. Check the dated file and applicable agreement.
 
 For this one public path, test `Allow: /offers/blue$` in the existing group if the owner intends the exception for all matching robots. Check `/offers/blue`, `/offers/blue?size=s` and `/offers/draft`. Only the exact first path should pass. Preserve access controls and confirm a later Googlebot fetch, the page directives and its indexed status separately.
+
+## Can the latest robots.txt explain a resumed crawl?
+
+> The file now blocks catalog B. OpenLinx still shows a 200 with noindex for B and a robots skip for A. All 42 Rule counts agree with a new crawl. Should we remove the block?
+
+**Check the dates first.** Before the pause the file blocked A. The recorded request to B predates the new robots file. The resumed run fetched that file and the child already queued from B. It kept the earlier skip for A. That row has no request time. The pre-pause snapshot and the request log establish the sequence.
+
+A fresh crawl reached A and its child instead. Of six expected URLs only Home and a control page had a measured noindex result on both sides. A difference in coverage cannot establish a change to either catalog's directive. Verify which pages should be accessible before editing the file.
