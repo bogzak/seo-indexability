@@ -2,7 +2,7 @@
 
 **Why does a public guide still have `noindex` after launch?** This Agent Skill checks crawl access, responses and indexing rules for Google and Yandex. It identifies where a restriction comes from and gives the team a test for the fix.
 
-[Instructions](SKILL.md) · [Examples](examples/english.md)
+[Instructions](SKILL.md) · [Examples](examples/english.md) · [Browse all SEO skills for Google and Yandex](https://github.com/bogzak/seo-skills)
 
 ## A fitting guide and its print view
 
