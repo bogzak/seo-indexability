@@ -2,6 +2,14 @@
 
 The sites, observations and reports are fictional. All dates are in December 2026, UTC.
 
+## Did Yandex exclude a product?
+
+> We want `/a%2Fb` and `/a/b` in search. Only the first appears in the latest list of participating URLs. Should we add its tracking variant to the sitemap?
+
+The complete XML contains both paths once under `https://shop.example`. The current Yandex archive shows `/a%2Fb` in search and a second row for `/a%2Fb?ref=x` with `fromSitemap=false` and `relCanonical` pointing to `/a%2Fb`. The export has no row for `/a/b`. A changes file records an exclusion for `/a%2Fb` on 20 December and a return on 23 December.
+
+**Both targets are in the XML. One is confirmed in search, none confirmed excluded and one remains unknown.** Preserve the encoded slash. Check the exact `/a/b` URL and report coverage in Webmaster. Keep the extra variant separate. Its declared canonical explains why it can appear in the archive. Leave the sitemap unchanged.
+
 ## Can both robots read the archive rule?
 
 > Old concert listings must stay public at their original URLs and out of Google and Yandex. Upcoming shows belong in search. Can we close the archive ticket?

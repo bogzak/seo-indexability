@@ -16,9 +16,16 @@ Example. An index under `/maps/` points to a file under `/products/` containing 
 ## Which pages are missing?
 
 1. Fix the intended list and exceptions with the owner. Establish the complete set of relevant maps for this release. For XML count direct `urlset/url/loc` entries in the [sitemap namespace](https://www.sitemaps.org/protocol.html). Separate child files, image URLs and [language alternatives](https://developers.google.com/search/docs/specialty/international/localized-versions). Check extension targets on their own merits before changing them.
-2. Keep file, occurrence, exact decoded URL and `lastmod`. Report invalid entries, repeated entries, distinct pages, intended matches and extras separately. If a relevant child is missing, unmatched targets remain unresolved. Never infer that a child missing from an export failed on the server.
-3. Join from the owner's list to both map entries and crawl responses by exact URL. Preserve initial redirects, blocked, skipped, failed and missing targets. Count HTTP-equivalent requests separately if needed. Avoid combining different paths or dropping parameters. Check crawl seeds before claiming independent discovery.
+2. Keep the file, occurrence, XML text of the URL and `lastmod`. Parse XML once. `<loc>https://site.test/a%2Fb?x=1&amp;y=2</loc>` gives `https://site.test/a%2Fb?x=1&y=2`. Preserve `%2F`, literal `+`, parameter order and repeated keys. Keep `/a%2Fb` and `/a/b` distinct. Count invalid entries, repetitions, unique URLs, intended matches and extras separately. If a relevant child is missing, unmatched targets remain unresolved. Never infer that a child missing from an export failed on the server.
+3. Join from the owner's list to map entries and crawl responses independently by exact URL. Preserve initial redirects, blocked, skipped, failed and missing targets. Check crawl seeds before claiming independent discovery. Report matches after normalization or parameter removal separately and keep every original URL. A 200 on `/p` leaves the response to `/p?ref=x` unknown if the crawler stripped `ref` before requesting it.
 4. Retest the generator against the same policy with one required URL and one intentional exclusion. A URL may belong in the map and still carry an unintended `noindex` or canonical. Fix the producer of that restriction. Removing a URL from a map cannot enforce privacy.
+
+## Which Yandex report did the owner export?
+
+- The [Sitemap-based archive](https://yandex.ru/support/webmaster/ru/service/stat-all-pages) requires a sitemap fetched by Yandex. It can include variants declaring a canonical to a listed URL. Join on `url`. Keep `fromSitemap`, the declared `relCanonical`, search `status`, crawler `httpCode` and `lastAccess` separate. A variant with `fromSitemap=false` does not prove a sitemap omission or Yandex's choice of canonical.
+- The [Searchable pages list](https://yandex.ru/support/webmaster/ru/service/searchable) can show up to 50,000 participating URLs. An absent row leaves participation unknown. For recent changes, order each URL's `event` records by the search database's `updateDate`. Keep the robot visit date `lastAccess` separate. Check for later events and the current status before counting exclusions.
+
+Record report dates, filters and coverage. Count confirmed inclusions, exclusions and unknowns over the owner's targets. Report extra URLs separately.
 
 ## Did a new version reach search?
 

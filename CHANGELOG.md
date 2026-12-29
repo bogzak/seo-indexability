@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.6
+
+- Preserve escaped URL paths when reading sitemaps. Separate exact matches from crawler normalization and parameter removal.
+- Reconcile the Yandex Webmaster archive, search list and change events. Count changes to indexing directives only for comparable observations.
+- Check repeated X-Robots-Tag headers in an OpenLinx crawl, including responses without a Page row.
+
 ## 1.0.0-rc.5
 
 - Ship the instructions, examples and agent prompts in English. Use the repository or a versioned download to install the skill.
