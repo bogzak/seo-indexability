@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Indexability"
+  short_description: "Check crawler access and why pages disappear from search"
+  default_prompt: "Use $seo-indexability to check crawler access, indexing restrictions and the reported index status of our priority pages."
